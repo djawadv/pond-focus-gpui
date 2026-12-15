@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Pond Focus
+GenericName=Pomodoro Timer
+Comment=A calm pomodoro timer for the Pond desktop
+Exec=pond-focus
+Icon=pond-focus
+Terminal=false
+Categories=Utility;
+Keywords=pomodoro;timer;focus;break;productivity;
+StartupNotify=true
+StartupWMClass=pond-focus
+SingleMainWindow=true
