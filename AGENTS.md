@@ -123,7 +123,9 @@ raiseOnComplete=true
 
 - Window 360×520, minimum 320×480, radius 12, 1 px border, content opacity 1.0 active
   / 0.82 inactive, 180 ms recede transition.
-- Fonts: Onest (UI), Pond Gramercy (clock, 84 px), IBM Plex Mono (labels/values).
+- Fonts: embedded Geist (UI and labels/values) and Source Serif 4 (clock, 84 px).
+  Both are bundled via `src/assets.rs` and their OFL notices live in
+  `packaging/LICENSE-fonts`.
 - Header 44 px; settings/close buttons 26 px; controls 40/56/40 with icons 18/24/18;
   progress track 260×4; session dots 6 px.
 - Settings: margins 20, row height 42, labels 13 px, steppers 24 px buttons + 40×24
@@ -155,7 +157,9 @@ raiseOnComplete=true
 - Single instance: Qt-compatible local socket (`<tmp>/pond-focus-<uid>`), text protocol
   `show\n`. Verify against the Qt app before changing the path. Raise with
   `window.activate_window()`; Wayland may ignore focus requests by policy.
-- Fonts are expected from the Pond installation; don't bundle them.
+- Fonts are bundled: Geist and Source Serif 4 are embedded in the binary via
+  `assets.rs` and installed as package data under `/usr/share/pond-focus/fonts/`.
+  Keep their OFL notices in `packaging/LICENSE-fonts`.
 
 ## Licensing
 

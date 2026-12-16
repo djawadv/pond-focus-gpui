@@ -1,0 +1,51 @@
+# Maintainer: Pond Focus contributors
+pkgname=pond-focus
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="A calm Pomodoro timer for the Pond desktop (GPUI port)"
+arch=('x86_64')
+url="https://butterfly.so/"
+license=('Apache-2.0' 'BSD-3-Clause' 'OFL-1.1')
+depends=(
+  'wayland'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'libx11'
+  'libxrandr'
+  'libxcb'
+  'fontconfig'
+  'freetype2'
+  'dbus'
+  'vulkan-icd-loader'
+  'hicolor-icon-theme'
+)
+optdepends=(
+  'libnotify: desktop completion notifications'
+  'pipewire: completion chime'
+  'pulseaudio: completion chime fallback'
+  'vulkan-intel: Intel Vulkan driver'
+  'vulkan-radeon: AMD Vulkan driver'
+)
+makedepends=('rust' 'cargo')
+source=("$pkgname-$pkgver.tar.gz::file://$startdir/../dist/$pkgname-$pkgver.tar.gz")
+sha256sums=('837235ec998b9eb90d846b2a549a1a97ff96b709b94bbc09844eb856ca4837e5')
+
+# makepkg adds GCC LTO flags; the wayland-backend C log shim is linked by lld
+# and fails with unresolved symbols when compiled as GCC LTO bytecode.
+_sanitize_toolchain_flags() {
+  export CFLAGS="${CFLAGS//-flto=auto/}"
+  export CXXFLAGS="${CXXFLAGS//-flto=auto/}"
+  export LDFLAGS="${LDFLAGS//-flto=auto/}"
+}
+
+build() {
+  cd "$srcdir/$pkgname-$pkgver"
+  _sanitize_toolchain_flags
+  cargo build --release --locked
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  _sanitize_toolchain_flags
+  make install DESTDIR="$pkgdir" PREFIX=/usr
+}
